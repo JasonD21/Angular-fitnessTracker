@@ -1,0 +1,28 @@
+<section class="signup-form" >
+  <form fxLayout="column" fxLayoutAlign="center center" fxLayoutGap="10px" #f="ngForm" (ngSubmit)="onSubmit(f)">
+    <mat-form-field>
+      <mat-label>Email</mat-label>
+      <input type="email" matInput placeholder="Enter Your Email" ngModel name="email" email required
+        #emInput="ngModel">
+      <mat-error *ngIf="emInput.hasError('required')">Field must not be empty</mat-error>
+      <mat-error *ngIf="!emInput.hasError('required')">E-mail is invalid</mat-error>
+    </mat-form-field>
+    <mat-form-field hintLabel="Should be at least 6 characters long">
+      <mat-label>Password</mat-label>
+      <input type="password" matInput placeholder="Enter Your password" ngModel name="password" required minlength="6"
+        #pwInput="ngModel">
+      <mat-hint align="end"> {{ pwInput.value?.length }} / 6 </mat-hint>
+      <mat-error>Has to be at least 6 characters long</mat-error>
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Your birthdate</mat-label>
+      <input matInput [matDatepicker]="picker" [max]="maxDate" ngModel name="birthday" required>
+      <mat-hint>MM/DD/YYYY</mat-hint>
+      <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+    <mat-checkbox ngModel name="agree" required>Agree to Terms and Conditions.</mat-checkbox>
+    <button *ngIf="!isLoading" type="submit" mat-raised-button color="primary" [disabled]="f.invalid">Submit</button>
+    <mat-spinner *ngIf="isLoading"></mat-spinner>
+  </form>
+</section>
